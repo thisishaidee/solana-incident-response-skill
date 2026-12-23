@@ -136,10 +136,19 @@ chmod +x install.sh
 ./install.sh
 ```
 
-`install.sh` registers the skill with your local Solana AI Kit configuration so
-`skill/SKILL.md` is discoverable and its trigger phrases are recognized. See
-`install.sh` itself for what it does step by step, and re-run it any time after pulling
-an update to this skill.
+`install.sh` installs into a Solana AI Kit / Claude Code layout: the skill
+entry point lands at `skills/solana-incident-response-skill/SKILL.md` (skill
+root, where loaders discover it), agents go to `agents/`, commands to
+`commands/`, and rules to `rules/` under the kit's `.claude/` directory (or
+the kit root when it already uses a top-level `skills/` directory). Pass
+`--kit-path <project-or-kit-root>` to choose the target, `--dry-run` to preview,
+and `--uninstall` to remove. Re-run it any time after pulling an update.
+
+Validate the repo before installing or contributing:
+
+```bash
+python3 scripts/validate.py
+```
 
 No additional dependencies are required to use the skill's reasoning and templates.
 Some workflows (forensics, multisig actions) assume your agent has access to a Solana

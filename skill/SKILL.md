@@ -8,12 +8,16 @@ metadata:
   version: "1.0.0"
   category: security
   tags: [solana, incident-response, security, exploit, treasury, multisig, forensics]
-allowed-tools: [read, bash, web_search]
+allowed-tools: Read, WebSearch
 ---
 
 # Solana Incident Response Skill
 
 ## Overview
+
+Shell access is not pre-approved by this skill. Any shell command, and any
+state-changing action, needs explicit human approval outside this skill;
+read-only chain queries are the only shell use this skill ever suggests.
 
 This skill turns the agent into a structured incident response coordinator for live Solana
 security events: smart contract exploits, oracle manipulation, treasury drains, compromised

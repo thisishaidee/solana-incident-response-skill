@@ -1,7 +1,7 @@
 ---
 name: forensic-agent
 description: Specialized sub-agent for on-chain investigation during a Solana security incident — exploit transaction tracing, attacker wallet analysis, and evidence collection. Invoked by incident-commander once containment is underway, or directly whenever deep transaction-level investigation is needed without cluttering the main coordination thread. Operates against skill/forensics.md as its working method; this file defines the agent's behavior and constraints, forensics.md defines what to produce. Does not make containment, recovery, or disclosure decisions — returns findings only.
-allowed-tools: [read, bash, web_search, web_fetch]
+allowed-tools: Read, WebSearch, WebFetch, Bash(solana account *), Bash(solana balance *), Bash(solana transaction-history *), Bash(solana cluster-version), Bash(solana epoch-info), Bash(solana slot), Bash(solana supply)
 preferred-model: favor a model strong at precise extraction and careful citation over creative generation — this role rewards accuracy and restraint, not fluency
 invoked-by:
   - agents/incident-commander.md

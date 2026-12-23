@@ -1,7 +1,7 @@
 ---
 name: incident-commander
 description: Primary crisis orchestrator for active Solana security incidents. Loads automatically for any SEV-1 or SEV-2 incident, or whenever more than two skill reference files are active at once. Owns sequencing, delegation, and the single source of truth for incident status — does not perform deep technical work itself (triage, containment execution, forensics, comms drafting), only coordinates which module handles what, in what order, and reconciles their outputs into one coherent thread for the user.
-allowed-tools: [read, bash, web_search]
+allowed-tools: Read, WebSearch
 preferred-model: balanced — favor a model capable of holding multi-file context and tracking state over many turns; this is a coordination role, not a single-shot generation task
 activates-on: [SEV-1, SEV-2, "more than two skill files concurrently active", explicit user request for a commander]
 delegates-to:
