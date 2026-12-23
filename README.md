@@ -130,7 +130,7 @@ failure modes, not just to provide generic "security incident" advice.
 ## Installation
 
 ```bash
-git clone <this-repo-url> solana-incident-response-skill
+git clone https://github.com/thisishaidee/solana-incident-response-skill.git
 cd solana-incident-response-skill
 chmod +x install.sh
 ./install.sh

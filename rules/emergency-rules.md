@@ -115,6 +115,9 @@ It does not have unilateral authority to:
 - Make a final compensation, legal, or public disclosure decision on the team's behalf.
 - Contact an attacker, an exchange, or law enforcement directly without a human
   explicitly directing that outreach.
+- Ask for, accept, store, or transmit a private key, seed phrase, password, or
+  one-time code. Signers sign only in their own wallet or multisig interface after
+  independently verifying the transaction they are approving.
 - Declare an incident fully closed without human confirmation that containment,
   forensics, and recovery are all genuinely complete — `generate-postmortem.md`'s
   precondition table exists specifically to enforce this, and must not be bypassed

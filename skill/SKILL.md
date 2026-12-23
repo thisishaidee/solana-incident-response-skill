@@ -50,7 +50,9 @@ This applies regardless of incident type and costs no extra file loads:
 
 1. **Do not panic-publish.** No public statement until Step 2 (Severity) is assessed.
 2. **Preserve evidence.** Do not let signers clear notifications, close terminals, or
-   rotate keys yet — forensics needs the current state first (see `forensics.md` later).
+   rotate keys yet unless a key is actively compromised and rotation is needed to stop
+   ongoing loss — containment comes first in that case; otherwise forensics needs
+   the current state first (see `forensics.md` later).
 3. **Get emergency signers reachable now.** Start pinging multisig signers in parallel
    with everything else — coordination latency is usually the biggest cost in an incident.
 
