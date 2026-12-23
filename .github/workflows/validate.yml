@@ -17,7 +17,7 @@ jobs:
       - name: Install smoke test (Claude Code layout)
         run: |
           mkdir -p /tmp/kit/.claude/skills
-          ./install.sh --kit-path /tmp/kit --force
+          bash install.sh --kit-path /tmp/kit --force
           test -f /tmp/kit/.claude/skills/solana-incident-response-skill/SKILL.md
           test -f /tmp/kit/.claude/skills/solana-incident-response-skill/containment.md
           test -f /tmp/kit/.claude/agents/incident-commander.md
@@ -28,8 +28,8 @@ jobs:
       - name: Install smoke test (top-level skills layout)
         run: |
           mkdir -p /tmp/kit2/skills
-          ./install.sh --kit-path /tmp/kit2 --force
+          bash install.sh --kit-path /tmp/kit2 --force
           test -f /tmp/kit2/skills/solana-incident-response-skill/SKILL.md
           test -f /tmp/kit2/agents/incident-commander.md
-          ./install.sh --kit-path /tmp/kit2 --uninstall --force
+          bash install.sh --kit-path /tmp/kit2 --uninstall --force
           test ! -d /tmp/kit2/skills/solana-incident-response-skill
