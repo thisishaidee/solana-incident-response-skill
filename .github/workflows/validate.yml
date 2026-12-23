@@ -1,0 +1,35 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate structure, frontmatter, paths and safety rules
+        run: python3 scripts/validate.py
+      - name: Installer syntax check
+        run: bash -n install.sh
+      - name: Install smoke test (Claude Code layout)
+        run: |
+          mkdir -p /tmp/kit/.claude/skills
+          ./install.sh --kit-path /tmp/kit --force
+          test -f /tmp/kit/.claude/skills/solana-incident-response-skill/SKILL.md
+          test -f /tmp/kit/.claude/skills/solana-incident-response-skill/containment.md
+          test -f /tmp/kit/.claude/agents/incident-commander.md
+          test -f /tmp/kit/.claude/agents/forensic-agent.md
+          test -f /tmp/kit/.claude/commands/start-incident.md
+          test -f /tmp/kit/.claude/rules/emergency-rules.md
+          test ! -f /tmp/kit/.claude/skills/solana-incident-response-skill/skill/SKILL.md
+      - name: Install smoke test (top-level skills layout)
+        run: |
+          mkdir -p /tmp/kit2/skills
+          ./install.sh --kit-path /tmp/kit2 --force
+          test -f /tmp/kit2/skills/solana-incident-response-skill/SKILL.md
+          test -f /tmp/kit2/agents/incident-commander.md
+          ./install.sh --kit-path /tmp/kit2 --uninstall --force
+          test ! -d /tmp/kit2/skills/solana-incident-response-skill
