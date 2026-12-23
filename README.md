@@ -9,6 +9,14 @@ It exists for the moment after something already has — when a founder, on-call
 or community lead needs to move fast, in the right order, without making the situation
 worse.
 
+## Status
+
+Ready to share. Install layout, shell scope and validation were finished and pushed, and CI is green: the Validate skill workflow passes on GitHub Actions.
+
+Proof: the validator passes the full tree, install smoke tests passed for both the `.claude/` layout and the top level `skills/` layout, uninstall leaves the kit clean, and the layout was checked against the real Solana AI Kit structure with no agent or command name collisions.
+
+Honest limits: discovery is structural, not runtime proven. No live Claude Code session has listed the skill yet, and the installer was run into a recreated exact kit layout rather than the cloned kit itself. One real session listing the skill is the remaining proof before stronger promotion claims. This skill coordinates a response. It never asks for a seed phrase or private key, never fabricates figures, and drafts communications instead of sending them.
+
 ---
 
 ## Incident Lifecycle
